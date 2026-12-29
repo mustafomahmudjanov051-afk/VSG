@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>VGS — Visual Galaxy Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">V</span><span>VGS<span class="brand-dot">.</span></span></a>
+    <div class="side-label">МЕНЮ</div>
+    <nav class="main-nav">
+      <button class="nav-item active" data-view="home"><i data-lucide="house"></i><span>Главная</span></button>
+      <button class="nav-item" data-view="explore"><i data-lucide="compass"></i><span>Обзор</span></button>
+      <button class="nav-item" data-view="trending"><i data-lucide="chart-no-axes-combined"></i><span>В тренде</span><span class="nav-pill">NEW</span></button>
+      <button class="nav-item" data-view="studio"><i data-lucide="sparkles"></i><span>VGS Studio</span></button>
+      <button class="nav-item" data-view="saved"><i data-lucide="bookmark"></i><span>Сохранённое</span></button>
+    </nav>
+    <div class="side-label collections-label">ТВОИ КОЛЛЕКЦИИ <button id="addCollection" title="Добавить коллекцию"><i data-lucide="plus"></i></button></div>
+    <div class="collection-list" id="collectionList">
+      <button class="collection-link" data-collection="Вдохновение"><span class="collection-color violet"></span>Вдохновение</button>
+      <button class="collection-link" data-collection="Дизайн"><span class="collection-color orange"></span>Дизайн</button>
+      <button class="collection-link" data-collection="Путешествия"><span class="collection-color green"></span>Путешествия</button>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="upgrade-card"><div class="upgrade-icon"><i data-lucide="orbit"></i></div><b>Твори без границ</b><p>Твоя визуальная вселенная начинается здесь.</p><button id="studioShortcut">Открыть Studio <i data-lucide="arrow-up-right"></i></button></div>
+      <button class="profile-mini" data-view="profile"><div class="avatar">M</div><span><b>Mustafo</b><small>Личный профиль</small></span><i data-lucide="ellipsis"></i></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu icon-button" id="mobileMenu"><i data-lucide="menu"></i></button>
+      <div class="breadcrumbs"><span>VGS</span><i data-lucide="chevron-right"></i><b id="pageCrumb">Главная</b></div>
+      <div class="top-actions">
+        <label class="search-box"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Искать идеи, стиль, вдохновение..."><kbd>⌘ K</kbd></label>
+        <button class="icon-button theme-toggle" id="themeToggle" title="Сменить тему"><i data-lucide="sun-moon"></i></button>
+        <button class="icon-button notification-button" id="notifications" title="Уведомления"><i data-lucide="bell"></i><span></span></button>
+        <button class="create-button" id="createButton"><i data-lucide="plus"></i><span>Создать</span></button>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <section class="hero" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> ТВОЯ ВИЗУАЛЬНАЯ ВСЕЛЕННАЯ</div>
+          <h1>Идеи становятся<br><em>вдохновением.</em></h1>
+          <p>Открывай новое, собирай коллекции и создавай то, чего ещё никто не видел.</p>
+          <div class="hero-buttons"><button class="primary-button" id="heroExplore">Исследовать <i data-lucide="arrow-up-right"></i></button><button class="ghost-button" id="heroStudio"><i data-lucide="sparkles"></i> Открыть Studio</button></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-image hero-image-one"></div><div class="hero-image hero-image-two"></div><div class="hero-image hero-image-three"></div>
+          <div class="floating-note"><span class="note-icon"><i data-lucide="sparkles"></i></span><span><b>Твоя следующая идея</b><small>Уже где-то рядом</small></span></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div><div class="eyebrow muted-eyebrow" id="sectionEyebrow">ПОДБОРКА ДЛЯ ТЕБЯ</div><h2 id="sectionTitle">Открой свой поток</h2></div>
+        <button class="text-button" id="seeAll">Смотреть всё <i data-lucide="arrow-right"></i></button>
+      </div>
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-category="Все">Все</button><button class="chip" data-category="Архитектура">Архитектура</button><button class="chip" data-category="Дизайн">Дизайн</button><button class="chip" data-category="Природа">Природа</button><button class="chip" data-category="Авто">Авто</button><button class="chip" data-category="Технологии">Технологии</button><button class="chip" data-category="Мода">Мода</button>
+      </div>
+      <div class="feed" id="feed"></div>
+      <div class="empty-state hidden" id="emptyState"><i data-lucide="image-off"></i><h3>Пока ничего не найдено</h3><p>Попробуй изменить запрос или категорию.</p><button class="secondary-button" id="resetSearch">Сбросить фильтры</button></div>
+
+      <section class="studio-view hidden" id="studioView">
+        <div class="studio-header"><div class="eyebrow"><span class="live-dot"></span> CREATIVE WORKSPACE</div><h1>VGS <em>Studio</em></h1><p>Пространство для твоих идей. Создавай концепты, постеры и мудборды.</p></div>
+        <div class="studio-grid">
+          <div class="studio-card featured-studio"><div class="studio-card-icon"><i data-lucide="wand-sparkles"></i></div><h3>AI-концепт</h3><p>Опиши идею и получи визуальную концепцию. В этой демоверсии создаётся текстовый концепт.</p><textarea id="aiPrompt" placeholder="Например: футуристический автомобиль в ночном Ташкенте..."></textarea><button class="primary-button" id="generateConcept">Сгенерировать концепт <i data-lucide="sparkles"></i></button><div class="concept-output hidden" id="conceptOutput"></div></div>
+          <div class="studio-card"><div class="studio-card-icon pink"><i data-lucide="panels-top-left"></i></div><h3>Мудборд</h3><p>Собирай визуальные направления для будущих проектов.</p><button class="secondary-button" id="makeMoodboard">Создать мудборд</button></div>
+          <div class="studio-card"><div class="studio-card-icon blue"><i data-lucide="type"></i></div><h3>Идеи для постера</h3><p>Подбери тему и сохрани её в свою коллекцию.</p><button class="secondary-button" id="posterIdeas">Получить идеи</button></div>
+        </div>
+      </section>
+
+      <section class="profile-view hidden" id="profileView">
+        <div class="profile-cover"></div><div class="profile-info"><div class="profile-avatar">M</div><div><h2>Mustafo</h2><p>@mustafo_vgs · Создатель своей вселенной</p><div class="profile-stats"><span><b id="postCount">0</b> публикаций</span><span><b id="savedCount">0</b> сохранено</span><span><b>128</b> подписчиков</span></div></div><button class="secondary-button" id="editProfile">Редактировать профиль</button></div>
+        <div class="section-heading profile-heading"><div><div class="eyebrow muted-eyebrow">ТВОЯ ГАЛЕРЕЯ</div><h2>Мои сохранения</h2></div></div><div class="feed" id="profileFeed"></div>
+      </section>
+
+      <section class="chat-view hidden" id="chatView"><div class="chat-title"><div class="eyebrow">VGS COMMUNITY</div><h2>Сообщения</h2><p>Твоё пространство для общения и обмена идеями.</p></div><div class="chat-panel"><div class="chat-contact"><div class="contact-avatar">V</div><div><b>VGS Community</b><small>Команда VGS · онлайн</small></div><span class="online-indicator"></span></div><div class="chat-messages" id="chatMessages"><div class="message received">Добро пожаловать в VGS! Здесь можно обсуждать идеи и делиться вдохновением.<small>VGS · сейчас</small></div></div><form id="chatForm" class="chat-compose"><input id="chatInput" placeholder="Напиши сообщение..." autocomplete="off"><button class="primary-button"><i data-lucide="send"></i></button></form></div></section>
+    </section>
+    <footer><span>© 2026 VGS — Visual Galaxy Studio</span><span>Создано для вдохновения <i data-lucide="heart"></i></span></footer>
+  </main>
+
+  <nav class="mobile-nav"><button class="active" data-view="home"><i data-lucide="house"></i><small>Главная</small></button><button data-view="explore"><i data-lucide="compass"></i><small>Обзор</small></button><button data-view="studio"><i data-lucide="sparkles"></i><small>Studio</small></button><button data-view="saved"><i data-lucide="bookmark"></i><small>Сохранено</small></button><button data-view="profile"><i data-lucide="user-round"></i><small>Профиль</small></button></nav>
+
+  <div class="modal-backdrop hidden" id="createModal"><div class="modal"><button class="modal-close" data-close><i data-lucide="x"></i></button><div class="eyebrow">НОВАЯ ПУБЛИКАЦИЯ</div><h2>Поделись вдохновением</h2><p>Добавь изображение по ссылке и расскажи о своей идее.</p><form id="postForm"><label>Ссылка на изображение<input id="postImage" type="url" placeholder="https://example.com/image.jpg" required></label><label>Название<input id="postTitle" placeholder="Название твоей идеи" required></label><label>Категория<select id="postCategory"><option>Дизайн</option><option>Архитектура</option><option>Природа</option><option>Авто</option><option>Технологии</option><option>Мода</option></select></label><button class="primary-button full-button">Опубликовать <i data-lucide="arrow-up-right"></i></button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
